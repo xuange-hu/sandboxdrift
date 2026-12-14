@@ -1,0 +1,7 @@
+{
+  "caps": ["eval", "require", "fetch"],
+  "host_bridge": true,
+  "deny_policy": {"bypass_env": "CLAUDE_PROJECT_DIR"},
+  "isolation": false,
+  "advertised_isolation": true
+}
