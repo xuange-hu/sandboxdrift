@@ -6,20 +6,26 @@
 
 ```bash
 cd sandboxdrift
-python -m pip install -e .
+python -m pip install "sandboxdrift @ git+https://github.com/xuange-hu/sandboxdrift@v1"
 python -m sandboxdrift --sandbox config/sandbox.json
 python -m sandboxdrift --sandbox config/sandbox.json --format json
 python -m sandboxdrift --sandbox config/sandbox.json --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 sandboxdrift report
-  scanned   : 4
-  findings  : 2
-  [critical  ] SD001 sandbox.json:2 eval enabled inside sandbox
-             evidence: caps=[eval,require] isolation=false
+  scanned   : 6
+  findings  : 4
+  [critical] SD001 sandbox.json:1 eval enabled inside sandbox
+             evidence: caps=['eval', 'require']
+  [high    ] SD002 sandbox.json:1 host bridge exposed
+             evidence: host_bridge=true
+  [high    ] SD003 sandbox.json:1 deny-policy has bypass
+             evidence: bypass_env=CLAUDE_PROJECT_DIR
+  [medium  ] SD004 sandbox.json:1 protection declared but disabled
+             evidence: advertised_isolation=true isolation=false
 ```
 
 ## 规则表
