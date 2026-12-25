@@ -1,5 +1,8 @@
 # sandboxdrift
 
+
+[![ci](https://github.com/xuange-hu/sandboxdrift/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/sandboxdrift/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/sandboxdrift/releases/tag/v1)
+
 ****沙箱宣称拦截，实际配置里留了 eval、动态 require、宿主桥接三个后门。sandboxdrift 用「声明的保护 × 实际能力面」对账找出 protection mechanism failure。**** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
